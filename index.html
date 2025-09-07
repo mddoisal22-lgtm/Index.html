@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Ad Reward System</title>
+    <!-- Monetag SDK Script এখানে যুক্ত করুন -->
+    <script async src="https://syndication.realsrv.com/sdk-web.js" data-zone-id="YOUR_ZONE_ID"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e1e1e, #121212);
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .container {
+            width: 100%;
+            max-width: 380px;
+            background-color: #2a2a2a;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+        .header {
+            background: linear-gradient(to right, #00b09b, #96c93d);
+            padding: 15px;
+            border-radius: 15px 15px 0 0;
+            margin: -25px -25px 20px -25px;
+        }
+        .header h2 {
+            margin: 0;
+            font-size: 1.5em;
+        }
+        .header p {
+            margin: 5px 0 0;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+        .user-info {
+            background-color: #333;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .user-info p {
+            margin: 5px 0;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background-color: #333;
+            padding: 15px;
+            border-radius: 10px;
+            width: 48%;
+        }
+        .stat-card h3 {
+            margin: 0;
+            font-size: 1.8em;
+        }
+        .stat-card p {
+            margin: 5px 0 0;
+            font-size: 0.9em;
+            opacity: 0.7;
+        }
+        .progress-container {
+            background-color: #444;
+            border-radius: 25px;
+            padding: 5px;
+            margin-bottom: 20px;
+        }
+        .progress-bar {
+            background: linear-gradient(to right, #00b09b, #96c93d);
+            height: 15px;
+            border-radius: 20px;
+            width: 0%;
+            transition: width 0.5s ease-in-out;
+        }
+        .buttons .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 10px;
+            transition: transform 0.2s;
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        .btn-watch-ad {
+            background: linear-gradient(to right, #00b09b, #96c93d);
+            color: white;
+        }
+        .btn-auto-ad {
+            background-color: #ff8c00;
+            color: white;
+        }
+        .btn-stop-ad {
+            background-color: #ff4d4d;
+            color: white;
+        }
+        .website-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+        }
+        .website-section p {
+            margin: 0 0 10px 0;
+        }
+        .btn-visit-website {
+            background-color: #4a90e2;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>Premium Ad Reward System</h2>
+        <p>Developer by RK DEVELOPER</p>
+    </div>
+
+    <div class="user-info">
+        <p>Welcome, <span id="user-name">User123</span></p>
+        <p>User ID: <span id="user-id">#USR-12345</span></p>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h3 id="watched-ads">0</h3>
+            <p>Watched Ads</p>
+        </div>
+        <div class="stat-card">
+            <h3 id="earned-points">0.00</h3>
+            <p>Earned Points</p>
+        </div>
+    </div>
+
+    <p>Progress to Bonus: <span id="progress-percentage">0%</span></p>
+    <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <p style="margin-bottom: 15px; font-style: italic;">MONETAG INTERSTITIAL AD</p>
+    <div class="buttons">
+        <button class="btn btn-watch-ad" onclick="watchAd()">Watch Ad (+0.50)</button>
+        <button class="btn btn-auto-ad" id="auto-ad-btn" onclick="startAutoAds()">Auto Show Ads</button>
+        <button class="btn btn-stop-ad" onclick="stopAutoAds()">Stop Auto Ads</button>
+    </div>
+
+    <div class="website-section">
+        <p>Check out our latest content and tools</p>
+        <button class="btn btn-visit-website" onclick="visitWebsite()">Visit Our Website</button>
+    </div>
+</div>
+
+<script>
+    let watchedAdsCount = 0;
+    let earnedPoints = 0;
+    let autoAdInterval;
+
+    const watchedAdsEl = document.getElementById('watched-ads');
+    const earnedPointsEl = document.getElementById('earned-points');
+    const progressBarEl = document.getElementById('progress-bar');
+    const progressPercentageEl = document.getElementById('progress-percentage');
+    const autoAdBtn = document.getElementById('auto-ad-btn');
+
+    // Monetag বিজ্ঞাপনের জন্য ফাংশন
+    function showMonetagAd() {
+        // এখানে Monetag ad show করার কোড থাকবে
+        // নিচের এই ফাংশনটি আপনাকে Monetag থেকে দেওয়া হবে।
+        // উদাহরণস্বরূপ:
+        // monetag.showAd();
+        console.log("Showing Monetag Ad...");
+        updateStats();
+    }
+
+    function watchAd() {
+        showMonetagAd();
+    }
+
+    function startAutoAds() {
+        autoAdBtn.textContent = "Auto Ads Running...";
+        autoAdBtn.disabled = true;
+        autoAdInterval = setInterval(() => {
+            showMonetagAd();
+        }, 30000); // প্রতি ৩০ সেকেন্ডে বিজ্ঞাপন দেখাবে
+    }
+
+    function stopAutoAds() {
+        clearInterval(autoAdInterval);
+        autoAdBtn.textContent = "Auto Show Ads";
+        autoAdBtn.disabled = false;
+        alert("Auto ads stopped.");
+    }
+
+    function updateStats() {
+        watchedAdsCount++;
+        earnedPoints += 0.50;
+        
+        watchedAdsEl.textContent = watchedAdsCount;
+        earnedPointsEl.textContent = earnedPoints.toFixed(2);
+        
+        // Progress bar update (উদাহরণস্বরূপ প্রতি ১০টি বিজ্ঞাপনে বোনাস)
+        const progress = (watchedAdsCount % 10) * 10;
+        progressBarEl.style.width = progress + '%';
+        progressPercentageEl.textContent = progress + '%';
+
+        if (watchedAdsCount % 10 === 0) {
+            earnedPoints += 1.00; // বোনাস পয়েন্ট
+            earnedPointsEl.textContent = earnedPoints.toFixed(2);
+            alert("Congratulations! You've earned a bonus of 1.00 point!");
+        }
+    }
+
+    function visitWebsite() {
+        // এখানে আপনার ওয়েবসাইটের লিংক দিন
+        window.open('https://your-website.com', '_blank');
+    }
+
+    // ব্যবহারকারীর তথ্য দেখানোর জন্য
+    document.getElementById('user-id').textContent = '#USR-' + Math.floor(10000 + Math.random() * 90000);
+</script>
+
+</body>
+</html>
